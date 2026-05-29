@@ -25,6 +25,7 @@
 	const navItems = [
 		{ href: '/', icon: '🏠', label: 'Beranda' },
 		{ href: '/pelajaran', icon: '📖', label: 'Pelajaran' },
+		{ href: '/diskusi', icon: '💬', label: 'Diskusi' },
 		{ href: '/peringkat', icon: '🏆', label: 'Peringkat' },
 		{ href: '/profil', icon: '👤', label: 'Profil' },
 	];

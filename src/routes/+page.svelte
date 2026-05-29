@@ -1,8 +1,12 @@
 <script lang="ts">
 	import { lessons } from '$lib/lessons';
+	import { getCurrentLesson, getUpcomingLesson, getTodayReading, weeklyLessons } from '$lib/diskusi';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+
+	let weeklyLesson = $derived(getCurrentLesson() ?? getUpcomingLesson() ?? weeklyLessons[weeklyLessons.length - 1]);
+	let todayReading = $derived(weeklyLesson ? getTodayReading(weeklyLesson) : undefined);
 
 	let greeting = $derived.by(() => {
 		const hour = new Date().getHours();
@@ -80,6 +84,42 @@
 					style="width: {(data.progressCount / lessons.length) * 100}%"
 				></div>
 			</div>
+		</div>
+	{/if}
+
+	<!-- Diskusi Alkitab -->
+	{#if weeklyLesson}
+		<div class="mb-8">
+			<div class="flex items-center justify-between mb-3">
+				<h3 class="font-bold text-gray-800">Diskusi Alkitab</h3>
+				<a href="/diskusi" class="text-xs text-primary font-semibold">Lihat Semua →</a>
+			</div>
+			<a href="/diskusi" class="block relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-500 p-5 shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98]">
+				<div class="relative z-10">
+					<div class="flex items-center gap-2 mb-2">
+						<span class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+							Pelajaran {weeklyLesson.lessonNumber}
+						</span>
+						<span class="text-emerald-100 text-[10px]">{weeklyLesson.dateRange}</span>
+					</div>
+					<h4 class="text-white font-bold">{weeklyLesson.title}</h4>
+					<p class="text-emerald-100 text-xs mt-1">{weeklyLesson.quarterTitle}</p>
+
+					{#if todayReading}
+						<div class="mt-3 bg-white/15 rounded-xl p-3">
+							<div class="flex items-center gap-1.5 mb-1">
+								<span class="relative flex h-2 w-2">
+									<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+									<span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+								</span>
+								<span class="text-white/80 text-[10px] font-bold uppercase tracking-wider">Bacaan Hari Ini</span>
+							</div>
+							<p class="text-white text-sm font-semibold">{todayReading.title}</p>
+						</div>
+					{/if}
+				</div>
+				<div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full"></div>
+			</a>
 		</div>
 	{/if}
 
